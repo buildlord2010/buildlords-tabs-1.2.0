@@ -58,6 +58,6 @@ public final class SettingsScreen extends Screen {
 	@Override
 	public void onClose() {
 		TabConfig.save();
-		Minecraft.getInstance().setScreen(this.parent);
+		Minecraft.getInstance().gui.setScreen(this.parent);
 	}
 }
