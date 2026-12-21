@@ -21,8 +21,26 @@ jobs:
         with:
           gradle-version: 9.8.0
 
+      - name: Dosyaları doğru klasörlere yerleştir
+        run: |
+          mkdir -p src/main/java/dev/buildlord/tabs src/main/resources/assets/buildlords_tabs tools
+          for f in *.java; do [ -f "$f" ] && mv "$f" src/main/java/dev/buildlord/tabs/; done
+          [ -f fabric.mod.json ] && mv fabric.mod.json src/main/resources/
+          for f in data.json icon.png; do [ -f "$f" ] && mv "$f" src/main/resources/assets/buildlords_tabs/; done
+          [ -f generate_data.py ] && mv generate_data.py tools/
+          find src -type f | sort
+
       - name: Derle
         run: gradle build --no-daemon --stacktrace
+
+      - name: Jar içeriğini kontrol et
+        run: |
+          ls -l build/libs
+          for j in build/libs/*.jar; do
+            echo "== $j"
+            unzip -l "$j" | grep -E "fabric.mod.json|BuildLordsTabs.class|ToolHandler.class|icon.png|data.json" || true
+            unzip -l "$j" | grep -q " fabric.mod.json" || { echo "HATA: fabric.mod.json jar içinde yok"; exit 1; }
+          done
 
       - name: Jar dosyasını yükle
         uses: actions/upload-artifact@v4
