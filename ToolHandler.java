@@ -484,7 +484,7 @@ final class ToolHandler {
 	// ------------------------------------------------------------------ mesajlar
 
 	private static void actionBar(Player player, String text) {
-		player.displayClientMessage(Component.literal(text), true);
+		player.sendOverlayMessage(Component.literal(text));
 	}
 
 	private static void chat(Player player, Component text) {
