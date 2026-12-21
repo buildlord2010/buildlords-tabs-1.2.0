@@ -488,6 +488,6 @@ final class ToolHandler {
 	}
 
 	private static void chat(Player player, Component text) {
-		player.displayClientMessage(text, false);
+		player.sendSystemMessage(text);
 	}
 }
